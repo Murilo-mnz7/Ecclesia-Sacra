@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecclesia Sacra — E-Commerce de Artigos Católicos Finos</title>
+  <meta name="description" content="Artigos católicos finos inspirados na arte sacra oriental e bizantina. Ícones canônicos com imagens históricas, terços, incensos e livros litúrgicos.">
+
+  <!-- Google Fonts: Cinzel (títulos) + Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ivory':  '#FDFBF7',
+            'lapis':  '#1B2A4A',
+            'gold':   '#D4AF37',
+            'sacred': '#0D172A',
+          },
+          fontFamily: {
+            'cinzel': ['Cinzel', 'serif'],
+            'inter':  ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <!-- Base64 Dados dos Ícones (Imagens Embutidas sem Erro) -->
+  <script src="js/icons-data.js"></script>
+</head>
+
+<body class="bg-ivory text-lapis font-inter antialiased">
+
+  <!-- ============================================================
+       1. LINHA DE AVISO SUPERIOR (ANNOUNCEMENT BAR)
+       ============================================================ -->
+  <div id="announcement-bar" class="bg-lapis text-gold text-center py-2.5 px-4 text-xs sm:text-sm tracking-[0.2em] font-medium border-b border-gold/20">
+    ✦ Frete Grátis para todo o Brasil em compras acima de R$299 ✦
+  </div>
+
+  <!-- ============================================================
+       2. HEADER / MENU DE NAVEGAÇÃO FIXO
+       ============================================================ -->
+  <header id="main-header" class="header-sticky sticky top-0 z-50 bg-ivory/95 backdrop-blur-sm border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <div class="flex items-center justify-between py-6">
+
+        <!-- Botão Menu Mobile -->
+        <button id="menu-toggle" class="lg:hidden p-2 text-lapis hover:text-gold transition-colors" aria-label="Abrir Menu">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Guia The Eastern Church -->
+        <div class="hidden lg:flex items-center gap-3 w-44">
+          <a href="https://www.theeasternchurch.com/saints/orthodox-catholic-icon-buyers-guide" target="_blank" rel="noopener noreferrer" class="text-[0.7rem] font-cinzel tracking-wider text-lapis/70 hover:text-gold transition-colors flex items-center gap-1.5 font-semibold">
+            <span>Guia de Ícones</span>
+            <svg class="w-3 h-3 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+
+        <!-- Logotipo Centralizado -->
+        <div class="text-center">
+          <a href="#" class="inline-block group">
+            <span class="text-gold text-sm tracking-[0.35em] block mb-1">☩</span>
+            <h1 class="font-cinzel text-2xl lg:text-3xl font-bold tracking-[0.18em] text-lapis leading-none group-hover:text-gold transition-colors">
+              ECCLESIA SACRA
+            </h1>
+            <span class="text-gold text-[0.65rem] tracking-[0.4em] uppercase mt-1.5 block font-semibold">
+              Artigos Sacros Orientais & Católicos
+            </span>
+          </a>
+        </div>
+
+        <!-- Ícones de Busca e Carrinho -->
+        <div class="flex items-center justify-end gap-4 w-auto lg:w-44">
+          <button id="search-toggle" class="p-2 text-lapis hover:text-gold transition-colors" title="Buscar">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </button>
+
+          <button id="cart-button" class="relative p-2 text-lapis hover:text-gold transition-colors" title="Carrinho de Compras">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+            </svg>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-gold text-sacred text-[0.65rem] font-bold rounded-full items-center justify-center font-cinzel hidden" style="width:18px;height:18px;display:none;">
+              0
+            </span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Links de Categorias -->
+      <nav class="hidden lg:flex items-center justify-center gap-10 pb-5 -mt-1 border-t border-lapis/10 pt-4">
+        <a href="#vitrine" class="font-cinzel text-xs tracking-[0.2em] font-semibold text-lapis hover:text-gold transition-colors uppercase">
+          Ícones Bizantinos
+        </a>
+        <span class="text-gold/50 text-[0.6rem]">✦</span>
+        <a href="#vitrine" class="font-cinzel text-xs tracking-[0.2em] font-semibold text-lapis hover:text-gold transition-colors uppercase">
+          Terços e Chotkis
+        </a>
+        <span class="text-gold/50 text-[0.6rem]">✦</span>
+        <a href="#vitrine" class="font-cinzel text-xs tracking-[0.2em] font-semibold text-lapis hover:text-gold transition-colors uppercase">
+          Incenses
+        </a>
+        <span class="text-gold/50 text-[0.6rem]">✦</span>
+        <a href="#vitrine" class="font-cinzel text-xs tracking-[0.2em] font-semibold text-lapis hover:text-gold transition-colors uppercase">
+          Livros e Liturgia
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MENU MOBILE DRAWER
+       ============================================================ -->
+  <div id="mobile-overlay" class="mobile-overlay"></div>
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-gold/20">
+      <span class="font-cinzel text-gold text-sm tracking-[0.2em]">CATEGORIAS</span>
+      <button id="menu-close" class="p-2 text-ivory hover:text-gold transition-colors" aria-label="Fechar menu">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="py-4">
+      <a href="#vitrine">Ícones Bizantinos</a>
+      <a href="#vitrine">Terços e Chotkis</a>
+      <a href="#vitrine">Incenses</a>
+      <a href="#vitrine">Livros e Liturgia</a>
+      <a href="https://www.theeasternchurch.com/saints/orthodox-catholic-icon-buyers-guide" target="_blank" rel="noopener noreferrer" class="text-gold/90 font-medium">
+        Guia The Eastern Church ↗
+      </a>
+    </nav>
+    <div class="mt-auto px-6 py-8 text-center border-t border-gold/10">
+      <span class="text-gold/50 text-xs tracking-[0.3em] font-cinzel">☩ ECCLESIA SACRA ☩</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SEARCH OVERLAY
+       ============================================================ -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="max-w-2xl mx-auto flex items-center gap-4">
+      <input id="search-input" type="text" placeholder="Buscar por Hodegétria, Pantocrátor, Natividade, Chotki...">
+      <button id="search-close" class="p-2 text-lapis hover:text-gold transition-colors" aria-label="Fechar busca">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       3. SEÇÃO HERO COM CRISTO PANTOCRÁTOR
+       ============================================================ -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Coluna Esquerda: Título e CTA -->
+      <div class="text-center lg:text-left order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gold/40 text-gold text-xs font-cinzel tracking-[0.25em] uppercase mb-6 bg-white/40">
+          <span>☩</span>
+          <span>Arte Sacra & Tradição Milenar</span>
+        </div>
+        
+        <h2 class="font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-lapis leading-[1.2] mb-6">
+          A Tradição Espiritual<br class="hidden sm:block"> do Oriente<br class="hidden sm:block"> em Seu Lar
+        </h2>
+
+        <p class="text-lapis/80 text-base sm:text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0 font-normal">
+          Ícones canônicos e artigos devocionais elaborados segundo os padrões litúrgicos bizantinos. Cada obra é uma confissão de fé e uma porta para a contemplação silenciosa.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#vitrine" class="btn-gold px-9 py-4 text-xs sm:text-sm uppercase inline-block shadow-md">
+            Explorar Coleção
+          </a>
+          <a href="https://www.theeasternchurch.com/saints/orthodox-catholic-icon-buyers-guide" target="_blank" rel="noopener noreferrer" class="btn-outline-gold px-7 py-4 text-xs sm:text-sm uppercase inline-flex items-center gap-2">
+            <span>Guia de Compra</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Imagem do Cristo Pantocrátor -->
+      <div class="order-1 lg:order-2">
+        <div class="icon-frame">
+          <div class="hero-icon-wrapper">
+            <img 
+              id="hero-img"
+              src="assets/img/pantocrator.jpg" 
+              alt="Ícone do Cristo Pantocrátor em Têmpera e Folha de Ouro" 
+            >
+            <div class="icon-gold-overlay"></div>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sacred/95 via-sacred/70 to-transparent p-4 text-center">
+              <span class="text-gold font-cinzel text-xs tracking-[0.25em] font-bold block">
+                CRISTO PANTOCRÁTOR
+              </span>
+              <span class="text-ivory/80 text-[0.7rem] tracking-wider font-light">
+                Têmpera & Folha de Ouro sobre Madeira Maciça
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Separador Ornamental Bizantino -->
+  <div class="byzantine-separator max-w-4xl mx-auto px-6">
+    <span class="cross-icon">☩</span>
+  </div>
+
+  <!-- ============================================================
+       4. VITRINE DE PRODUTOS — GRID DE GRANDES MOMENTOS
+       ============================================================ -->
+  <section id="vitrine" class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+
+    <!-- Cabeçalho da Seção -->
+    <div class="text-center mb-16">
+      <p class="font-cinzel text-gold text-xs tracking-[0.35em] uppercase mb-3 font-semibold">Fundamentação Canônica & Histórica</p>
+      <h2 class="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-bold text-lapis tracking-wide">
+        Grandes Ícones da Tradição Cristã
+      </h2>
+      <p class="text-lapis/70 text-sm sm:text-base max-w-xl mx-auto mt-4">
+        Cada peça reproduz a iconografia sagrada autêntica. Clique nos botões de detalhes para acessar a fundamentação histórica e teológica completa.
+      </p>
+      <div class="editorial-ornament mt-6">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <!-- Grade Responsiva: 4 Colunas no Desktop -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- PRODUTO 1: Ícone de Nossa Senhora Hodegétria -->
+      <div class="byzantine-card flex flex-col justify-between">
+        <div>
+          <div class="icon-image-wrapper">
+            <img 
+              id="img-hodegetria"
+              src="assets/img/hodegetria.jpg" 
+              alt="Ícone de Nossa Senhora Hodegétria"
+            >
+            <div class="icon-gold-overlay"></div>
+          </div>
+          <div class="p-5 text-center">
+            <span class="text-[0.65rem] font-cinzel tracking-[0.2em] text-gold uppercase font-bold block mb-1">A Condutora do Caminho</span>
+            <h3 class="font-cinzel text-base font-bold text-lapis tracking-wide mb-2 leading-snug">
+              Ícone de Nossa Senhora Hodegétria
+            </h3>
+            <p class="text-xs text-lapis/65 mb-4 leading-relaxed line-clamp-2">
+              A clássica representação onde a Theotokos aponta a mão para Cristo, indicando o Caminho da Salvação.
+            </p>
+            <p class="font-cinzel text-lg font-bold text-lapis mb-4">R$ 1.180,00</p>
+          </div>
+        </div>
+
+        <div class="p-5 pt-0 space-y-2.5">
+          <button onclick="addToCart('Ícone de Nossa Senhora Hodegétria', 'R$ 1.180,00')" class="btn-outline-gold text-[0.7rem] tracking-[0.15em] uppercase py-2.5 w-full block text-center">
+            Adicionar ao Carrinho
+          </button>
+          <a href="https://pt.wikipedia.org/wiki/Hodeg%C3%A9tria" target="_blank" rel="noopener noreferrer" class="btn-history-link w-full justify-center">
+            <span>História & Significado ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PRODUTO 2: Ícone do Cristo Pantocrátor -->
+      <div class="byzantine-card flex flex-col justify-between">
+        <div>
+          <div class="icon-image-wrapper">
+            <img 
+              id="img-pantocrator"
+              src="assets/img/pantocrator.jpg" 
+              alt="Ícone do Cristo Pantocrátor"
+            >
+            <div class="icon-gold-overlay"></div>
+          </div>
+          <div class="p-5 text-center">
+            <span class="text-[0.65rem] font-cinzel tracking-[0.2em] text-gold uppercase font-bold block mb-1">O Governador de Tudo</span>
+            <h3 class="font-cinzel text-base font-bold text-lapis tracking-wide mb-2 leading-snug">
+              Ícone do Cristo Pantocrátor
+            </h3>
+            <p class="text-xs text-lapis/65 mb-4 leading-relaxed line-clamp-2">
+              A imagem canônica do Salvador como Juiz Justo e Senhor do Cosmos, abençoando com a mão direita.
+            </p>
+            <p class="font-cinzel text-lg font-bold text-lapis mb-4">R$ 890,00</p>
+          </div>
+        </div>
+
+        <div class="p-5 pt-0 space-y-2.5">
+          <button onclick="addToCart('Ícone do Cristo Pantocrátor', 'R$ 890,00')" class="btn-outline-gold text-[0.7rem] tracking-[0.15em] uppercase py-2.5 w-full block text-center">
+            Adicionar ao Carrinho
+          </button>
+          <a href="https://www.ecclesia.com.br/biblioteca/iconografia/o_tipo_iconografico_do_pantokrator.html" target="_blank" rel="noopener noreferrer" class="btn-history-link w-full justify-center">
+            <span>História & Significado ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PRODUTO 3: Ícone da Natividade de Nosso Senhor -->
+      <div class="byzantine-card flex flex-col justify-between">
+        <div>
+          <div class="icon-image-wrapper">
+            <img 
+              id="img-nativity"
+              src="assets/img/nativity.jpg" 
+              alt="Ícone da Natividade de Cristo"
+            >
+            <div class="icon-gold-overlay"></div>
+          </div>
+          <div class="p-5 text-center">
+            <span class="text-[0.65rem] font-cinzel tracking-[0.2em] text-gold uppercase font-bold block mb-1">A Encarnação Divina</span>
+            <h3 class="font-cinzel text-base font-bold text-lapis tracking-wide mb-2 leading-snug">
+              Ícone da Natividade do Senhor
+            </h3>
+            <p class="text-xs text-lapis/65 mb-4 leading-relaxed line-clamp-2">
+              Composição teológica profunda: a gruta do cosmo, as faixas pré-figurando a sepultura e a estrela celeste.
+            </p>
+            <p class="font-cinzel text-lg font-bold text-lapis mb-4">R$ 1.450,00</p>
+          </div>
+        </div>
+
+        <div class="p-5 pt-0 space-y-2.5">
+          <button onclick="addToCart('Ícone da Natividade do Senhor', 'R$ 1.450,00')" class="btn-outline-gold text-[0.7rem] tracking-[0.15em] uppercase py-2.5 w-full block text-center">
+            Adicionar ao Carrinho
+          </button>
+          <a href="https://www.ecclesia.org.br/biblioteca/iconografia/o_icone_da_natividade_de_nossa_senhor_deus_e_salvador_jesus_cristo.html" target="_blank" rel="noopener noreferrer" class="btn-history-link w-full justify-center">
+            <span>História & Significado ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PRODUTO 4: Ícone da Ressurreição (Anastasis) -->
+      <div class="byzantine-card flex flex-col justify-between">
+        <div>
+          <div class="icon-image-wrapper">
+            <img 
+              id="img-anastasis"
+              src="assets/img/anastasis.jpg" 
+              alt="Ícone da Ressurreição - Anastasis"
+            >
+            <div class="icon-gold-overlay"></div>
+          </div>
+          <div class="p-5 text-center">
+            <span class="text-[0.65rem] font-cinzel tracking-[0.2em] text-gold uppercase font-bold block mb-1">A Descida aos Infernos</span>
+            <h3 class="font-cinzel text-base font-bold text-lapis tracking-wide mb-2 leading-snug">
+              Ícone da Ressurreição (Anastasis)
+            </h3>
+            <p class="text-xs text-lapis/65 mb-4 leading-relaxed line-clamp-2">
+              A vitória triunfal da Páscoa: Cristo arromba os portões da morte e resgata Adão, Eva e a humanidade.
+            </p>
+            <p class="font-cinzel text-lg font-bold text-lapis mb-4">R$ 1.620,00</p>
+          </div>
+        </div>
+
+        <div class="p-5 pt-0 space-y-2.5">
+          <button onclick="addToCart('Ícone da Ressurreição (Anastasis)', 'R$ 1.620,00')" class="btn-outline-gold text-[0.7rem] tracking-[0.15em] uppercase py-2.5 w-full block text-center">
+            Adicionar ao Carrinho
+          </button>
+          <a href="https://br.pinterest.com/renatowillyquim/ressurrei%C3%A7%C3%A3o-de-cristo-%C3%ADcones/" target="_blank" rel="noopener noreferrer" class="btn-history-link w-full justify-center">
+            <span>Galeria & Iconografia ↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Separador Ornamental Bizantino -->
+  <div class="byzantine-separator max-w-4xl mx-auto px-6">
+    <span class="cross-icon">☩</span>
+  </div>
+
+  <!-- ============================================================
+       5. BLOCO EDITORIAL DE CONTEXTO ESPIRITUAL
+       ============================================================ -->
+  <section class="bg-sacred py-20 lg:py-28 my-12 text-center text-ivory">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      
+      <!-- Ornamento Superior -->
+      <div class="editorial-ornament mb-8">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+
+      <span class="text-gold text-xs font-cinzel tracking-[0.3em] uppercase block mb-3 font-semibold">
+        Teologia da Imagem Sagrada
+      </span>
+      
+      <h2 class="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-bold text-gold tracking-wide mb-8 leading-tight">
+        A Janela Para o Invisível
+      </h2>
+
+      <div class="space-y-6 text-ivory/85 text-base sm:text-lg leading-relaxed font-light">
+        <p>
+          Na tradição do Oriente Cristão, o ícone nunca é tratado como mero objeto decorativo ou expressão da criatividade individual. Ele é, por definição teológica, uma <strong class="text-gold font-medium">janela para o invisível</strong> — uma teofania em cores que torna presente o mistério celeste aos sentidos humanos.
+        </p>
+        <p class="text-ivory/70 text-sm sm:text-base">
+          Como afirmava São João Damasceno durante o triunfo da ortodoxia contra a iconoclastia: <em>"A honra prestada à imagem passa ao protótipo"</em>. Cada camada de ouro puríssimo simboliza a Luz Incriada do Tabor, e os traços serenos dos santos convidam o fiel à contemplação orante e à deificação.
+        </p>
+      </div>
+
+      <!-- Ornamento Inferior -->
+      <div class="editorial-ornament mt-12">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. RODAPÉ (FOOTER EM 4 COLUNAS)
+       ============================================================ -->
+  <footer class="bg-ivory border-t-2 border-lapis/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+
+        <!-- Coluna 1: Links Institucionais -->
+        <div class="footer-col lg:pr-8">
+          <h4 class="font-cinzel text-xs tracking-[0.2em] uppercase text-lapis font-bold mb-6">
+            Institucional
+          </h4>
+          <ul class="space-y-3 text-sm text-lapis/70">
+            <li><a href="#" class="hover:text-gold transition-colors">Sobre a Ecclesia Sacra</a></li>
+            <li><a href="https://www.theeasternchurch.com/saints/orthodox-catholic-icon-buyers-guide" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Guia The Eastern Church ↗</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Ateliê Iconográfico</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 2: Políticas de Envio & Segurança -->
+        <div class="footer-col lg:pr-8">
+          <h4 class="font-cinzel text-xs tracking-[0.2em] uppercase text-lapis font-bold mb-6">
+            Políticas & Envio
+          </h4>
+          <ul class="space-y-3 text-sm text-lapis/70">
+            <li><a href="#" class="hover:text-gold transition-colors">Embalagem Sacra Especial</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Prazos de Entrega</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Garantia & Trocas</a></li>
+            <li><a href="#" class="hover:text-gold transition-colors">Termos de Serviço</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Redes Sociais & Comunidade -->
+        <div class="footer-col lg:pr-8">
+          <h4 class="font-cinzel text-xs tracking-[0.2em] uppercase text-lapis font-bold mb-6">
+            Comunidade Devota
+          </h4>
+          <ul class="space-y-3 text-sm text-lapis/70">
+            <li>
+              <a href="#" class="hover:text-gold transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>Instagram Católico</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-gold transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Palestras Litúrgicas</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Selos de Pagamento -->
+        <div class="footer-col">
+          <h4 class="font-cinzel text-xs tracking-[0.2em] uppercase text-lapis font-bold mb-6">
+            Pagamento Seguro
+          </h4>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="border border-lapis/20 bg-white rounded px-3 py-1 text-xs font-semibold text-lapis/80">PIX</span>
+            <span class="border border-lapis/20 bg-white rounded px-3 py-1 text-xs font-semibold text-lapis/80">Visa</span>
+            <span class="border border-lapis/20 bg-white rounded px-3 py-1 text-xs font-semibold text-lapis/80">Mastercard</span>
+            <span class="border border-lapis/20 bg-white rounded px-3 py-1 text-xs font-semibold text-lapis/80">Boleto</span>
+          </div>
+          <p class="text-xs text-lapis/50 mt-4 leading-relaxed">
+            Ambiente com criptografia SSL e certificação de proteção ao comprador.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright e Assinatura Sacra -->
+      <div class="border-t border-lapis/10 mt-14 pt-8 text-center">
+        <p class="text-xs text-lapis/50 tracking-wide">
+          © 2026 Ecclesia Sacra. Inspirado na rica tradição oriental do catálogo The Eastern Church.
+        </p>
+        <p class="font-cinzel text-gold text-xs tracking-[0.35em] mt-3 font-semibold">
+          ☩ AD MAIOREM DEI GLORIAM ☩
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast Notification do Carrinho -->
+  <div id="cart-toast" class="cart-toast">
+    <p id="toast-message" class="text-sm leading-relaxed"></p>
+  </div>
+
+  <!-- JavaScript Principal -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

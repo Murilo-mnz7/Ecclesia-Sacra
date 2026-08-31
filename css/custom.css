@@ -1,0 +1,411 @@
+/* ============================================================
+   ECCLESIA SACRA — Custom Styles
+   Estética Bizantina / Ícones Católicos Orientais
+   ============================================================ */
+
+/* ---- Textura sutil no fundo marfim ---- */
+body {
+  background-color: #FDFBF7;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, .font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+/* ---- Scrollbar estilizada ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2A4A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* ============================================================
+   BORDA DUPLA BIZANTINA FINA (1px em #D4AF37)
+   Simula a moldura sacra ("tabla") dos ícones
+   ============================================================ */
+.byzantine-border-box {
+  position: relative;
+  border: 1px solid #D4AF37;
+  outline: 1px solid #D4AF37;
+  outline-offset: 3px;
+}
+
+.byzantine-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #D4AF37;
+  box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px #D4AF37;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.byzantine-card:hover {
+  box-shadow:
+    inset 0 0 0 3px #FFFFFF,
+    inset 0 0 0 4px #D4AF37,
+    0 12px 32px rgba(13, 23, 42, 0.14),
+    0 2px 10px rgba(212, 175, 55, 0.25);
+  transform: translateY(-4px);
+}
+
+/* ---- Moldura do Ícone (Hero) ---- */
+.icon-frame {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #D4AF37;
+  padding: 8px;
+  box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px #D4AF37, 0 16px 36px rgba(13, 23, 42, 0.12);
+}
+
+.icon-frame::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ============================================================
+   SEPARADORES ORNAMENTAIS BIZANTINOS
+   Linha fina com cruz grega central
+   ============================================================ */
+.byzantine-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 0;
+  user-select: none;
+}
+
+.byzantine-separator::before,
+.byzantine-separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to var(--dir, right),
+    transparent,
+    #D4AF37 20%,
+    #D4AF37 80%,
+    transparent
+  );
+  max-width: 260px;
+}
+
+.byzantine-separator::before {
+  --dir: right;
+}
+
+.byzantine-separator::after {
+  --dir: left;
+}
+
+.byzantine-separator .cross-icon {
+  color: #D4AF37;
+  font-size: 1.1rem;
+  padding: 0 1.25rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   BOTÕES PERSONALIZADOS
+   ============================================================ */
+.btn-gold {
+  background-color: #D4AF37;
+  color: #0D172A;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  transition: all 0.3s ease;
+  border: 1px solid #D4AF37;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-gold:hover::before {
+  left: 100%;
+}
+
+.btn-gold:hover {
+  background-color: #c49e29;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.45);
+}
+
+.btn-outline-gold {
+  border: 1px solid #D4AF37;
+  color: #1B2A4A;
+  background: transparent;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background-color: #D4AF37;
+  color: #0D172A;
+}
+
+.btn-history-link {
+  color: #D4AF37;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.btn-history-link:hover {
+  color: #1B2A4A;
+  text-decoration: underline;
+}
+
+/* ============================================================
+   CONTAINERS DE IMAGENS SACRAS
+   ============================================================ */
+.icon-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.25;
+  background: #1B2A4A;
+  overflow: hidden;
+}
+
+.icon-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+  filter: brightness(0.96) contrast(1.04);
+}
+
+.byzantine-card:hover .icon-image-wrapper img {
+  transform: scale(1.05);
+  filter: brightness(1.02) contrast(1.06);
+}
+
+.hero-icon-wrapper {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  background: #1B2A4A;
+}
+
+.hero-icon-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.98) contrast(1.05);
+  transition: transform 0.7s ease;
+}
+
+.icon-frame:hover .hero-icon-wrapper img {
+  transform: scale(1.03);
+}
+
+/* Overlay sutil de pátina dourada */
+.icon-gold-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, rgba(13, 23, 42, 0.2) 100%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   ORNAMENTOS EDITORIAIS
+   ============================================================ */
+.editorial-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.editorial-ornament .line {
+  width: 60px;
+  height: 1px;
+  background: #D4AF37;
+}
+
+.editorial-ornament .diamond {
+  width: 8px;
+  height: 8px;
+  background: #D4AF37;
+  transform: rotate(45deg);
+}
+
+/* ============================================================
+   FOOTER DIVIDERS
+   ============================================================ */
+.footer-col {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .footer-col:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(27, 42, 74, 0.2), transparent);
+  }
+}
+
+/* ============================================================
+   HEADER STICKY & OVERLAYS
+   ============================================================ */
+.header-sticky {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.header-sticky.scrolled {
+  box-shadow: 0 4px 20px rgba(27, 42, 74, 0.08);
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 23, 42, 0.75);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(3px);
+}
+
+.mobile-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  background: #0D172A;
+  z-index: 999;
+  transition: right 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow-y: auto;
+}
+
+.mobile-drawer.active {
+  right: 0;
+}
+
+.mobile-drawer a {
+  display: block;
+  padding: 1rem 1.75rem;
+  color: #FDFBF7;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  transition: all 0.2s ease;
+}
+
+.mobile-drawer a:hover {
+  color: #D4AF37;
+  padding-left: 2.25rem;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #FDFBF7;
+  z-index: 997;
+  padding: 1.5rem 2rem;
+  transform: translateY(-100%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4px 25px rgba(13, 23, 42, 0.12);
+  border-bottom: 1px solid #D4AF37;
+}
+
+.search-overlay.active {
+  transform: translateY(0);
+}
+
+.search-overlay input {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  display: block;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #1B2A4A;
+  padding: 0.75rem 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: #1B2A4A;
+  outline: none;
+}
+
+.search-overlay input:focus {
+  border-bottom-color: #D4AF37;
+}
+
+.cart-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #0D172A;
+  color: #FDFBF7;
+  padding: 1rem 1.5rem;
+  border: 1px solid #D4AF37;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  z-index: 1000;
+  transform: translateY(150%);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cart-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.cart-toast .toast-gold {
+  color: #D4AF37;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+}
